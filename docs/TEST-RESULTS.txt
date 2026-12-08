@@ -1,0 +1,62 @@
+test_conceded_floor (test_core.ScoringTests.test_conceded_floor) ... ok
+test_dnp (test_core.ScoringTests.test_dnp) ... ok
+test_draft (test_core.ScoringTests.test_draft) ... ok
+test_fpl_threshold_capped (test_core.ScoringTests.test_fpl_threshold_capped) ... ok
+test_invalid_prob (test_core.ScoringTests.test_invalid_prob) ... ok
+test_minutes_threshold (test_core.ScoringTests.test_minutes_threshold) ... ok
+test_missing (test_core.ScoringTests.test_missing) ... ok
+test_projection (test_core.ScoringTests.test_projection) ... ok
+test_red_yellow (test_core.ScoringTests.test_red_yellow) ... ok
+test_ucl_recoveries (test_core.ScoringTests.test_ucl_recoveries) ... ok
+test_club_limit (test_core.TransferTests.test_club_limit) ... ok
+test_duplicate (test_core.TransferTests.test_duplicate) ... ok
+test_hit (test_core.TransferTests.test_hit) ... ok
+test_no_transfer (test_core.TransferTests.test_no_transfer) ... ok
+test_reserve (test_core.TransferTests.test_reserve) ... ok
+test_two (test_core.TransferTests.test_two) ... ok
+test_cache_budget (test_research.ApiTests.test_cache_budget) ... ok
+test_errors (test_research.ApiTests.test_errors) ... ok
+test_mapping_unknown (test_research.ApiTests.test_mapping_unknown) ... ok
+test_active (test_research.ResearchTests.test_active) ... ok
+test_confirmed_dnp (test_research.ResearchTests.test_confirmed_dnp) ... ok
+test_deferred (test_research.ResearchTests.test_deferred) ... ok
+test_duplicate (test_research.ResearchTests.test_duplicate) ... ok
+test_future (test_research.ResearchTests.test_future) ... ok
+test_missing (test_research.ResearchTests.test_missing) ... ok
+test_naive_timestamp (test_research.ResearchTests.test_naive_timestamp) ... ok
+test_no_weight_imputation (test_research.ResearchTests.test_no_weight_imputation) ... ok
+test_partial_blocked (test_research.ResearchTests.test_partial_blocked) ... ok
+test_partial_coverage (test_research.ResearchTests.test_partial_coverage) ... ok
+test_per90 (test_research.ResearchTests.test_per90) ... ok
+test_weighted (test_research.ResearchTests.test_weighted) ... ok
+test_wrong_competition (test_research.ResearchTests.test_wrong_competition) ... ok
+
+----------------------------------------------------------------------
+Ran 32 tests in 0.003s
+
+OK
+\n--- Scenario CLI (synthetic) ---
+{
+  "xfp": 5.6,
+  "p10": 0,
+  "p90": 8,
+  "p_appearance": 0.9,
+  "p60": 0.9
+}
+\n--- Transfer CLI (synthetic) ---
+{
+  "out": [
+    "A",
+    "B"
+  ],
+  "in": [
+    "C",
+    "D"
+  ],
+  "net_gain": 6,
+  "bank": 3,
+  "hit": 0,
+  "feasible_combinations": 4,
+  "objective": "squad_xfp_proxy",
+  "scope": "supplied_candidate_pool"
+}
