@@ -10,20 +10,24 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
-          fetch-depth: 2
+          fetch-depth: 0
       - name: Verify and publish original refs
         shell: bash
         run: |
           set -euo pipefail
           test "$GITHUB_REPOSITORY" = omerozselcuk/universal-fantasy-football-analyst
-          test "$(git rev-parse HEAD^)" = 1119be2abf358f0b89a45ec48cc68d8522446dd1
-          test "$(git diff --name-only HEAD^ HEAD)" = .github/workflows/import-v030.yml
           package=universal-fantasy-football-analyst-v0.3.0.bundle
           git bundle verify "$package"
           git fetch "./$package" refs/heads/main:refs/heads/import-source refs/tags/v0.3.0:refs/tags/v0.3.0
           original=252f554ce9405061815ff9344cab9ad85a273a2c
           test "$(git rev-parse import-source)" = "$original"
           test "$(git rev-parse refs/tags/v0.3.0)" = "$original"
-          git push --atomic --force-with-lease="refs/heads/main:$GITHUB_SHA" origin refs/heads/import-source:refs/heads/main refs/tags/v0.3.0:refs/tags/v0.3.0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git merge --no-ff --no-commit --allow-unrelated-histories import-source
+          git rm -- "$package"
+          git commit -m 'Import original v0.3.0 source and preserve repository history'
+          git diff --exit-code "$original" HEAD -- $(git ls-tree --name-only "$original")
+          git push --atomic origin HEAD:refs/heads/main refs/tags/v0.3.0:refs/tags/v0.3.0
