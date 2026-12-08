@@ -1,28 +1,30 @@
-# Universal Fantasy Football Analyst — v0.3.0
-Platform bağımsız, araştırma öncelikli fantasy futbol karar destek skill'i. Agent Skills biçimi; Codex/Claude uyumluluğu hedeflenmiştir, bu ortamlarda kurulum testi yapılmamıştır.
+# Universal Fantasy Football Analyst
 
-## Varsayılan kullanım: hafif skill
-API anahtarı, ücretli veri sağlayıcısı, veritabanı veya web sunucusu gerektirmez. İstemci web araştırmasını yapar; Python motorları doğrulanmış girdilerle yerel hesaplama yapar. Ağ erişimi olmayan istemcide kullanıcı verisi gerekir. API-Football istemcisi isteğe bağlı tutulmuştur; varsayılan akışta çağrılmaz. SaaS, mobil uygulama ve MCP ayrı yol haritasıdır.
+Universal Fantasy Football Analyst is an AI skill for **Fantasy Premier League (FPL)** and **UEFA Champions League Fantasy (UCL Fantasy)**. Use it to decide whether to spend a free transfer, compare two captain picks, or hold a player through a difficult fixture. It combines player statistics and team news with Python tools that calculate expected fantasy points under each game's scoring rules.
 
-Örnek istek: “UCL kadromu analiz et, iki ücretsiz transferim var. Önce istatistik, sonra sakatlık ve ilk 11 haberlerini doğrula, bütçeye göre hesapla.”
+## Analyze your squad before the deadline
 
-## Başlangıç
-Python 3.10+ (harici bağımlılık yok). Klasörü istemcinin skill dizinine kopyala veya desteklenen arayüzde ZIP olarak yükle. Codex için `~/.agents/skills/`, Claude Code için `~/.claude/skills/` yaygın kişisel dizinlerdir; istemci sürümünün belgelerini doğrula. Klasör adı değişmemeli.
+Load the [fantasy football skill](SKILL.md) in your agent, then share your squad as a screenshot or a list. Include the gameweek or matchday, your players’ selling prices, money in the bank, and free transfers. If you are planning ahead, say how many fixtures you want to cover.
 
-```sh
-python3 -m unittest discover -s tests -v
+> I have two free transfers and £0.8m in the bank in FPL. Over the next three gameweeks, is it worth replacing my second forward? Compare the move with rolling a transfer. Show the expected points gain and how much money I would have left. Answer in English.
+
+> My UCL captain plays on Tuesday and my other candidate plays on Wednesday. Compare their expected minutes and scoring routes. What Tuesday score would make you keep the armband? Cite the team news behind your recommendation. Answer in English.
+
+## How player projections and transfer rankings work
+
+The analyst compares recent performance per 90 minutes with season form, then checks the opponent, expected playing time, injuries, and likely starting lineups. A late fitness update can change the minutes estimate even when the player's underlying numbers stay the same.
+
+The points engine scores each match scenario using the [FPL scoring profile](platforms/fpl-2026-27.json) or the [UCL Fantasy scoring profile](platforms/ucl-2026-27.json). **Expected fantasy points (xFP)** are the average of those scores, weighted by how likely each scenario is. In the [UCL defender example](examples/scenarios.json), a clean sheet with six ball recoveries earns 8 points, conceding once with the same recoveries earns 4, and missing the match earns 0. At probabilities of 50%, 40%, and 10%, the projection is **5.6 xFP**.
+
+The transfer optimizer compares keeping your squad with buying players from your shortlist. It ranks moves by projected squad points gained after transfer hits, using actual selling prices, available funds, position slots, and club quotas. The result shows who goes out, who comes in, the points cost, and the remaining bank.
+
+## Run the Python examples
+
+From the repository root, use Python 3.10 or later to reproduce the defender projection and compare the sample transfer plans.
+
+~~~sh
 python3 scripts/engine.py platforms/ucl-2026-27.json examples/scenarios.json
 python3 scripts/optimizer.py examples/transfers.json
-```
+~~~
 
-Örnekler yapay veridir, güncel oyuncu önerisi değildir. Puan ve form motorları normalize edilmiş JSON üzerinde çalışır; veri araştırması SKILL.md üzerinden ajan tarafından yapılır. API istemcisi isteğe bağlıdır; canlı test yapılmadı.
-
-## Durum
-- Sprint 1: temel paket, belge ve ajan rolleri, UCL/FPL puanlama profili, senaryo xFP, sınırlı transfer araması ve birim testleri.
-- FIFA ve diğer milli takım turnuvaları askıda; taslak `platforms/deferred/` altında korunur.
-- Bundesliga, LALIGA, Fantacalcio, Fantasy Süper Lig için kaynaklı hazırlık kataloğu; tam puanlama adaptörleri bekliyor.
-- S2: kaynak doğrulama, per90 form hesaplama, opsiyonel API-Football istemcisi ve mock testleri hazır. API anahtarı `API_FOOTBALL_KEY` ortam değişkeninden alınır.
-- Tam kadro/ilk 11/kaptan simülasyonu, otomatik veri toplama, API/MCP, gerçek backtest henüz yok.
-- Ajan MD dosyaları taşınabilir rol tanımlarıdır; ayrı çalışan alt ajan oluşturulmadı.
-
-[Platform kataloğu](platforms/catalog.json) · [Araştırma sözleşmesi](schemas/research-contract.md) · [Lig araştırması](docs/CLUB-PLATFORMS.md) · [Genel plan](docs/PROJECT-PLAN.md) · [Sprintler](docs/SPRINTS.md) · [Mimari](docs/ARCHITECTURE.md) · [Koordinasyon](AGENTS.md) · [Geliştirme durumu](docs/STATUS.md)
+In the [transfer example](examples/transfers.json), replacing A and B with C and D gains **6 projected points** with two free transfers and a **0-point hit**. Edit the candidate prices or the number of free transfers and rerun the command to see whether the same move still pays off.
