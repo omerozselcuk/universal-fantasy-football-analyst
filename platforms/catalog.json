@@ -1,0 +1,122 @@
+{
+  "checked": "2026-12-07",
+  "scope": "club football",
+  "platforms": [
+    {
+      "id": "ucl",
+      "season": "2026/27",
+      "status": "scoring_ready",
+      "profile": "ucl-2026-27.json"
+    },
+    {
+      "id": "fpl",
+      "season": "2026/27",
+      "status": "scoring_ready",
+      "profile": "fpl-2026-27.json"
+    },
+    {
+      "id": "bundesliga",
+      "season": "2026/27",
+      "status": "research_partial",
+      "sources": [
+        "https://www.bundesliga.com/en/bundesliga/news/2026-27-fantasy-manager-updated-points-scoring-38329",
+        "https://www.bundesliga.com/en/bundesliga/news/fantasy-manager-2026-27-rules-player-values-unlimited-transfers-38316"
+      ],
+      "verified": {
+        "initial_budget_million": 150,
+        "squad": {
+          "GK": 2,
+          "DEF": 5,
+          "MID": 5,
+          "FWD": 3
+        },
+        "club_cap": 3,
+        "star_multiplier": 1.5
+      },
+      "blockers": [
+        "Complete scoring catalogue in app; proportional team points require exact coefficients and stoppage time."
+      ]
+    },
+    {
+      "id": "laliga",
+      "season": "2026/27",
+      "status": "research_partial",
+      "sources": [
+        "https://laligafantasy.zendesk.com/hc/es/articles/115002390453",
+        "https://laligafantasy.zendesk.com/hc/es/articles/360025679853"
+      ],
+      "verified": {
+        "public_scoring_table_updated": "2025-07-02",
+        "scoring_lineup_only": true
+      },
+      "blockers": [
+        "Verify 2026/27 applicability and exact 60-minute boundary; DAZN 0–4 rating input and private market settings."
+      ]
+    },
+    {
+      "id": "fantacalcio",
+      "season": "2026/27",
+      "status": "requires_league_settings",
+      "sources": [
+        "https://www.fantacalcio.it/regolamenti/leghe-private",
+        "https://www.fantacalcio.it/regolamenti/sistema-mantra"
+      ],
+      "blockers": [
+        "Classic/Mantra mode, league-specific score modifiers, rating source, auction and roster rules."
+      ]
+    },
+    {
+      "id": "fantasy-superlig",
+      "season": "2026/27",
+      "status": "research_partial",
+      "sources": [
+        "https://www.fantasysuperlig.com/"
+      ],
+      "verified": {
+        "initial_budget_million": 100,
+        "squad_size": 15,
+        "club_cap": 3,
+        "captain_multiplier": 2
+      },
+      "blockers": [
+        "Full scoring and transfer rule page not retrievable; exact bonus definitions."
+      ]
+    },
+    {
+      "id": "ligue1-mpg",
+      "season": "2026/27",
+      "status": "planned"
+    },
+    {
+      "id": "uel",
+      "season": "2026/27",
+      "status": "planned"
+    },
+    {
+      "id": "uecl",
+      "season": "2026/27",
+      "status": "planned"
+    },
+    {
+      "id": "sorare",
+      "season": "2026/27",
+      "status": "planned"
+    },
+    {
+      "id": "custom",
+      "season": "2026/27",
+      "status": "planned"
+    },
+    {
+      "id": "fifa",
+      "season": "2026",
+      "status": "deferred",
+      "profile": "deferred/fifa-2026-draft.json"
+    },
+    {
+      "id": "euro",
+      "season": "future",
+      "status": "deferred"
+    }
+  ]
+}

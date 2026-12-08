@@ -1,0 +1,95 @@
+{
+  "id": "fpl",
+  "season": "2026/27",
+  "status": "verified",
+  "source": "https://www.premierleague.com/en/news/2174909/",
+  "checked": "2026-12-07",
+  "positions": {
+    "GK": {
+      "goal": 10,
+      "clean_sheet": 4,
+      "linear": {
+        "assists": 3,
+        "yellow_cards": -1,
+        "red_cards": -3,
+        "own_goals": -2,
+        "penalties_missed": -2,
+        "bonus_points": 1,
+        "penalty_saves": 5
+      },
+      "floor": {
+        "saves": [
+          3,
+          1
+        ],
+        "goals_conceded": [
+          2,
+          -1
+        ]
+      },
+      "threshold": {}
+    },
+    "DEF": {
+      "goal": 6,
+      "clean_sheet": 4,
+      "linear": {
+        "assists": 3,
+        "yellow_cards": -1,
+        "red_cards": -3,
+        "own_goals": -2,
+        "penalties_missed": -2,
+        "bonus_points": 1
+      },
+      "floor": {
+        "goals_conceded": [
+          2,
+          -1
+        ]
+      },
+      "threshold": {
+        "defensive_contributions": [
+          10,
+          2
+        ]
+      }
+    },
+    "MID": {
+      "goal": 5,
+      "clean_sheet": 1,
+      "linear": {
+        "assists": 3,
+        "yellow_cards": -1,
+        "red_cards": -3,
+        "own_goals": -2,
+        "penalties_missed": -2,
+        "bonus_points": 1
+      },
+      "floor": {},
+      "threshold": {
+        "defensive_contributions": [
+          12,
+          2
+        ]
+      }
+    },
+    "FWD": {
+      "goal": 4,
+      "clean_sheet": 0,
+      "linear": {
+        "assists": 3,
+        "yellow_cards": -1,
+        "red_cards": -3,
+        "own_goals": -2,
+        "penalties_missed": -2,
+        "bonus_points": 1
+      },
+      "floor": {},
+      "threshold": {
+        "defensive_contributions": [
+          12,
+          2
+        ]
+      }
+    }
+  }
+}

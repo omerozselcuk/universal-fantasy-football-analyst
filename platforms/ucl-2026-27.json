@@ -1,0 +1,110 @@
+{
+  "id": "ucl",
+  "season": "2026/27",
+  "status": "verified",
+  "source": "https://www.uefa.com/uefachampionsleague/news/025f-0fd4b42cc0a7-74498b7df63b-1000/",
+  "checked": "2026-12-07",
+  "positions": {
+    "GK": {
+      "goal": 6,
+      "clean_sheet": 4,
+      "linear": {
+        "assists": 3,
+        "yellow_cards": -1,
+        "red_cards": -3,
+        "own_goals": -2,
+        "penalties_missed": -2,
+        "outside_box_goals": 1,
+        "player_of_match": 3,
+        "penalties_won": 2,
+        "penalties_conceded": -1,
+        "penalty_saves": 5
+      },
+      "floor": {
+        "recoveries": [
+          3,
+          1
+        ],
+        "saves": [
+          3,
+          1
+        ],
+        "goals_conceded": [
+          2,
+          -1
+        ]
+      },
+      "threshold": {}
+    },
+    "DEF": {
+      "goal": 6,
+      "clean_sheet": 4,
+      "linear": {
+        "assists": 3,
+        "yellow_cards": -1,
+        "red_cards": -3,
+        "own_goals": -2,
+        "penalties_missed": -2,
+        "outside_box_goals": 1,
+        "player_of_match": 3,
+        "penalties_won": 2,
+        "penalties_conceded": -1
+      },
+      "floor": {
+        "recoveries": [
+          3,
+          1
+        ],
+        "goals_conceded": [
+          2,
+          -1
+        ]
+      },
+      "threshold": {}
+    },
+    "MID": {
+      "goal": 5,
+      "clean_sheet": 1,
+      "linear": {
+        "assists": 3,
+        "yellow_cards": -1,
+        "red_cards": -3,
+        "own_goals": -2,
+        "penalties_missed": -2,
+        "outside_box_goals": 1,
+        "player_of_match": 3,
+        "penalties_won": 2,
+        "penalties_conceded": -1
+      },
+      "floor": {
+        "recoveries": [
+          3,
+          1
+        ]
+      },
+      "threshold": {}
+    },
+    "FWD": {
+      "goal": 4,
+      "clean_sheet": 0,
+      "linear": {
+        "assists": 3,
+        "yellow_cards": -1,
+        "red_cards": -3,
+        "own_goals": -2,
+        "penalties_missed": -2,
+        "outside_box_goals": 1,
+        "player_of_match": 3,
+        "penalties_won": 2,
+        "penalties_conceded": -1
+      },
+      "floor": {
+        "recoveries": [
+          3,
+          1
+        ]
+      },
+      "threshold": {}
+    }
+  }
+}

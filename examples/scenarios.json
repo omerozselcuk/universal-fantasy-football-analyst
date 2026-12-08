@@ -1,0 +1,47 @@
+{
+  "position": "DEF",
+  "scenarios": [
+    {
+      "probability": 0.5,
+      "stats": {
+        "minutes": 90,
+        "goals_conceded": 0,
+        "goals": 0,
+        "assists": 0,
+        "yellow_cards": 0,
+        "red_cards": 0,
+        "own_goals": 0,
+        "penalties_missed": 0,
+        "outside_box_goals": 0,
+        "player_of_match": 0,
+        "penalties_won": 0,
+        "penalties_conceded": 0,
+        "recoveries": 6
+      }
+    },
+    {
+      "probability": 0.4,
+      "stats": {
+        "minutes": 90,
+        "goals_conceded": 1,
+        "goals": 0,
+        "assists": 0,
+        "yellow_cards": 0,
+        "red_cards": 0,
+        "own_goals": 0,
+        "penalties_missed": 0,
+        "outside_box_goals": 0,
+        "player_of_match": 0,
+        "penalties_won": 0,
+        "penalties_conceded": 0,
+        "recoveries": 6
+      }
+    },
+    {
+      "probability": 0.1,
+      "stats": {
+        "minutes": 0
+      }
+    }
+  ]
+}

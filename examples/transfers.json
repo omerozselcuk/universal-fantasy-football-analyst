@@ -1,0 +1,44 @@
+{
+  "squad": [
+    {
+      "id": "A",
+      "team": "X",
+      "position": "DEF",
+      "sell": 50,
+      "xfp": 2
+    },
+    {
+      "id": "B",
+      "team": "Y",
+      "position": "FWD",
+      "sell": 80,
+      "xfp": 5
+    }
+  ],
+  "pool": [
+    {
+      "id": "C",
+      "team": "Z",
+      "position": "DEF",
+      "buy": 55,
+      "xfp": 6
+    },
+    {
+      "id": "D",
+      "team": "Z",
+      "position": "FWD",
+      "buy": 82,
+      "xfp": 7
+    }
+  ],
+  "bank": 10,
+  "free_transfers": 2,
+  "max_transfers": 2,
+  "hit_cost": 4,
+  "min_bank": 2,
+  "club_cap": 2,
+  "position_counts": {
+    "DEF": 1,
+    "FWD": 1
+  }
+}
